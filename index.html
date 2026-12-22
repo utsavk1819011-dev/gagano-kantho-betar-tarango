@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f0b">
+  <meta name="description" content="Tune in to 95.6 FM Gagano Kantho Betar Tarango, operated by Utsav Khan.">
+  <link rel="icon" href="data:,">
+  <title>95.6 FM — Gagano Kantho Betar Tarango</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100e0b;
+      --panel: #19150f;
+      --panel-2: #211a11;
+      --line: rgba(235, 184, 93, .16);
+      --muted: #a99b83;
+      --text: #f5eddf;
+      --amber: #e8a743;
+      --gold: #ffd17b;
+      --green: #83d49e;
+      --red: #ef7d69;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(194, 111, 31, .19), transparent 48%),
+        radial-gradient(ellipse at 100% 80%, rgba(130, 76, 24, .08), transparent 38%),
+        var(--bg);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 38px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+      display: grid; width: 42px; height: 42px; place-items: center;
+      border: 1px solid rgba(255, 209, 123, .4); border-radius: 50%;
+      color: var(--gold); font-family: var(--mono); font-size: 12px; letter-spacing: -.08em;
+      box-shadow: 0 0 24px rgba(232, 167, 67, .12), inset 0 0 15px rgba(232, 167, 67, .08);
+    }
+    .brand-name { font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .brand-sub { margin-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
+    .operator-button, .subtle-button {
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.025);
+      color: #d4c5ac; font-size: 11px; font-weight: 700; letter-spacing: .06em; cursor: pointer; transition: .2s;
+    }
+    .operator-button:hover, .subtle-button:hover { border-color: rgba(255,209,123,.55); color: var(--gold); }
+    .hero { padding: 57px 0 25px; text-align: center; }
+    .eyebrow { color: var(--amber); font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 11px 0 5px; font-size: clamp(25px, 5vw, 40px); font-weight: 700; letter-spacing: -.055em; }
+    .bengali { color: #d8b77f; font-size: clamp(15px, 2.5vw, 19px); letter-spacing: .03em; }
+    .byline { margin-top: 9px; color: var(--muted); font-size: 11px; }
+    .panel {
+      border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(145deg, rgba(34,27,18,.96), rgba(21,18,14,.96));
+      box-shadow: 0 24px 80px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.025);
+    }
+    .tuner { position: relative; overflow: hidden; padding: 31px clamp(18px, 5vw, 52px) 25px; }
+    .tuner::before { position: absolute; inset: 0; pointer-events: none; content: ""; background: radial-gradient(ellipse at 50% 20%, rgba(214,139,42,.09), transparent 58%); }
+    .tuner-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .09em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #786f5e; box-shadow: 0 0 0 3px rgba(120,111,94,.12); }
+    .badge.live { border-color: rgba(131,212,158,.26); color: var(--green); }
+    .badge.live .dot { background: var(--green); box-shadow: 0 0 0 3px rgba(131,212,158,.12), 0 0 12px var(--green); }
+    .badge.error { border-color: rgba(239,125,105,.28); color: var(--red); }
+    .badge.error .dot { background: var(--red); }
+    .connection { color: var(--muted); font-family: var(--mono); font-size: 10px; text-align: right; }
+    .dial-wrap { position: relative; padding: 25px 0 18px; text-align: center; }
+    .frequency { color: var(--gold); font-family: var(--mono); font-size: clamp(64px, 14vw, 112px); line-height: 1; letter-spacing: -.1em; text-shadow: 0 0 38px rgba(232,167,67,.19); }
+    .frequency small { margin-left: 11px; color: #c7a36b; font-size: .2em; letter-spacing: .06em; vertical-align: 25%; }
+    .dial { position: relative; height: 38px; max-width: 620px; margin: 13px auto 0; }
+    .dial-line { position: absolute; top: 9px; right: 0; left: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,209,123,.56) 7%, rgba(255,209,123,.56) 93%, transparent); }
+    .ticks { position: absolute; inset: 0; display: flex; justify-content: space-between; }
+    .tick { position: relative; width: 1px; height: 11px; background: rgba(255,209,123,.45); }
+    .tick:nth-child(5n + 1) { height: 18px; background: rgba(255,209,123,.8); }
+    .tick span { position: absolute; top: 22px; left: 50%; color: #897858; font-family: var(--mono); font-size: 9px; transform: translateX(-50%); }
+    .dial-needle { position: absolute; top: 2px; left: 38%; width: 2px; height: 21px; background: var(--gold); box-shadow: 0 0 9px var(--amber); transition: left .3s; }
+    .now-playing { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 15px 17px; border: 1px solid rgba(235,184,93,.11); border-radius: 9px; background: rgba(9,8,6,.29); text-align: left; }
+    .equalizer { display: flex; align-items: center; justify-content: center; gap: 3px; width: 28px; height: 30px; color: var(--amber); }
+    .equalizer i { width: 3px; height: 7px; border-radius: 5px; background: currentColor; opacity: .65; }
+    .equalizer.is-playing i { animation: bars .85s ease-in-out infinite alternate; }
+    .equalizer i:nth-child(2) { animation-delay: -.3s; }
+    .equalizer i:nth-child(3) { animation-delay: -.55s; }
+    .equalizer i:nth-child(4) { animation-delay: -.15s; }
+    @keyframes bars { to { height: 21px; opacity: 1; } }
+    .track-label { color: #847963; font-family: var(--mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .track-name { margin-top: 4px; overflow: hidden; color: #eee2cc; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .transport { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 20px; }
+    .listener-volume { display: flex; align-items: center; gap: 11px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+    input[type=range] { width: 130px; accent-color: var(--amber); cursor: pointer; }
+    .clock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .clock { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,7,5,.22); }
+    .clock-label { color: #8f8066; font-family: var(--mono); font-size: 9px; letter-spacing: .11em; }
+    .clock-value { color: #dfc99e; font-family: var(--mono); font-size: 13px; }
+    .fallback { display: none; margin-top: 14px; padding: 11px 14px; border-left: 2px solid var(--amber); background: rgba(232,167,67,.06); color: #c3ad88; font-size: 11px; line-height: 1.6; }
+    .fallback.show { display: block; }
+    .operator-panel { display: none; margin-top: 18px; padding: 25px; }
+    .operator-panel.open { display: block; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 19px; }
+    h2 { margin: 0; font-size: 14px; letter-spacing: -.02em; }
+    .section-kicker { margin-top: 5px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
+    .air-toggle { display: inline-flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid rgba(239,125,105,.32); border-radius: 7px; background: rgba(239,125,105,.08); color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
+    .air-toggle.on { border-color: rgba(131,212,158,.35); background: rgba(131,212,158,.08); color: var(--green); }
+    .air-toggle .dot { background: currentColor; }
+    .studio-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 13px; }
+    .control-card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 9px; background: rgba(8,7,5,.21); }
+    .control-label { display: block; margin-bottom: 10px; color: #bda982; font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row + .row { margin-top: 12px; }
+    .field { min-width: 0; width: 100%; padding: 10px 11px; border: 1px solid rgba(235,184,93,.2); border-radius: 6px; outline: none; background: #100e0b; color: var(--text); font-family: var(--mono); font-size: 11px; }
+    .field:focus { border-color: var(--amber); }
+    .field.small { max-width: 96px; }
+    .action-button { padding: 10px 12px; border: 1px solid rgba(232,167,67,.36); border-radius: 6px; background: rgba(232,167,67,.1); color: var(--gold); font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .action-button:hover { background: rgba(232,167,67,.2); }
+    .action-button.active { border-color: rgba(131,212,158,.4); color: var(--green); }
+    .help-text { margin: 9px 0 0; color: #837862; font-size: 10px; line-height: 1.55; }
+    .meter { display: flex; gap: 4px; height: 10px; margin: 14px 0 3px; }
+    .meter span { flex: 1; border-radius: 2px; background: #332a1d; }
+    .meter span.lit { background: var(--green); box-shadow: 0 0 8px rgba(131,212,158,.22); }
+    .meter span:nth-child(n+8).lit { background: var(--amber); }
+    .meter span:nth-child(n+11).lit { background: var(--red); }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .slider-row input { flex: 1; width: auto; }
+    .slider-value { min-width: 34px; color: #bda982; font-family: var(--mono); font-size: 10px; text-align: right; }
+    .queue-name { flex: 1; min-width: 0; overflow: hidden; color: #d8c9ac; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .queue-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .queue-controls .action-button { padding: 8px 10px; }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-label { display: inline-block; }
+    .room-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .fine-tune { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .fine-tune-head { display: flex; justify-content: space-between; margin-bottom: 8px; color: #8f8066; font-family: var(--mono); font-size: 9px; }
+    .fine-tune input { width: 100%; }
+    .fine-number { color: var(--gold); }
+    .toast { position: fixed; z-index: 5; right: 20px; bottom: 20px; max-width: calc(100% - 40px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: #211a11; color: var(--text); font-size: 12px; box-shadow: 0 12px 32px #0008; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: none; place-items: center; padding: 20px; background: rgba(0,0,0,.75); backdrop-filter: blur(8px); }
+    .modal-backdrop.show { display: grid; }
+    .modal { width: min(390px, 100%); padding: 25px; border: 1px solid rgba(235,184,93,.24); border-radius: 13px; background: #19150f; box-shadow: 0 26px 100px #000b; }
+    .modal p { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .modal .field { margin: 8px 0 11px; }
+    .modal-error { min-height: 16px; color: var(--red); font-size: 11px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 19px; color: #746b59; font-family: var(--mono); font-size: 9px; letter-spacing: .04em; }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 28px, 520px); padding-top: 17px; }
+      .hero { padding-top: 43px; }
+      .tuner { padding: 20px 15px; }
+      .studio-grid { grid-template-columns: 1fr; }
+      .operator-panel { padding: 18px 14px; }
+      .clock-grid { gap: 7px; }
+      .clock { align-items: flex-start; flex-direction: column; gap: 7px; padding: 10px; }
+      .transport { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .connection { max-width: 48%; line-height: 1.5; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .brand-name { font-size: 10px; }
+      .brand-sub { font-size: 9px; }
+      .operator-button { padding: 9px; font-size: 9px; }
+      .listener-volume { width: 100%; justify-content: space-between; }
+      .listener-volume input { flex: 1; max-width: 170px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">FM</div>
+        <div>
+          <div class="brand-name">Gagano Kantho</div>
+          <div class="brand-sub">BETAR TARANGO · 95.6 FM</div>
+        </div>
+      </div>
+      <button class="operator-button" id="operatorButton" type="button">OPERATOR STUDIO ↗</button>
+    </header>
+
+    <section class="hero" aria-label="Station identity">
+      <div class="eyebrow">Independent radio · Worldwide</div>
+      <h1>95.6 FM Gagano Kantho Betar Tarango</h1>
+      <div class="bengali" lang="bn">গগন কণ্ঠ বেতার তরঙ্গ</div>
+      <div class="byline">A broadcast by Utsav Khan</div>
+    </section>
+
+    <section class="panel tuner" aria-label="Listener tuner">
+      <div class="tuner-top">
+        <span class="badge" id="airBadge"><i class="dot"></i><span id="airText">OFF AIR</span></span>
+        <div class="connection" id="connectionStatus">Connecting to station…</div>
+      </div>
+      <div class="dial-wrap">
+        <div class="frequency"><span id="frequencyDisplay">95.6</span><small>MHz FM</small></div>
+        <div class="dial" aria-hidden="true">
+          <div class="dial-line"></div>
+          <div class="ticks" id="dialTicks"></div>
+          <div class="dial-needle" id="dialNeedle"></div>
+        </div>
+      </div>
+      <div class="now-playing">
+        <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div style="min-width:0;flex:1">
+          <div class="track-label">Now playing</div>
+          <div class="track-name" id="trackName">Waiting for the next transmission</div>
+        </div>
+        <span class="badge" id="networkBadge"><i class="dot"></i><span>STANDBY</span></span>
+      </div>
+      <div class="transport">
+        <div class="listener-volume">
+          <span>LISTENER VOLUME</span>
+          <input id="listenerVolume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Listener volume">
+          <span id="listenerVolumeLabel">80%</span>
+        </div>
+        <div class="row" style="margin:0">
+          <button class="action-button" id="playLive" type="button">▶ PLAY LIVE</button>
+          <button class="subtle-button" id="reconnectButton" type="button">RECONNECT</button>
+        </div>
+      </div>
+      <div class="clock-grid">
+        <div class="clock"><span class="clock-label">INDIA · IST</span><span class="clock-value" id="istClock">--:--:--</span></div>
+        <div class="clock"><span class="clock-label">GSS · IST + 24</span><span class="clock-value" id="gssClock">--:--:--</span></div>
+      </div>
+      <div class="fallback" id="fallbackMessage" role="status"></div>
+      <audio id="listenerAudio" autoplay playsinline></audio>
+    </section>
+
+    <section class="panel operator-panel" id="operatorPanel" aria-label="Operator controls">
+      <div class="section-heading">
+        <div><h2>Operator Studio</h2><div class="section-kicker">Live transmission console</div></div>
+        <button class="air-toggle" id="airToggle" type="button"><i class="dot"></i><span>GO ON AIR</span></button>
+      </div>
+      <div class="studio-grid">
+        <div class="control-card">
+          <label class="control-label">Microphone · talk-over ducking</label>
+          <div class="row">
+            <button class="action-button" id="micToggle" type="button">ENABLE MIC</button>
+            <div class="slider-row" style="flex:1"><input id="micGain" type="range" min="0" max="2" step=".01" value="1" aria-label="Microphone gain"><span class="slider-value" id="micGainLabel">100%</span></div>
+          </div>
+          <div class="meter" id="vuMeter" aria-label="Audio level meter"></div>
+          <p class="help-text">Microphone ducks the music bed while you speak. Your browser will ask for microphone permission.</p>
+          <div class="row" style="margin-top:14px">
+            <button class="action-button" id="chimeButton" type="button">♫ PLAY TRIAD CHIME</button>
+            <span class="help-text" style="margin:0">A short station ident, mixed into the live feed.</span>
+          </div>
+        </div>
+        <div class="control-card">
+          <label class="control-label" for="audioFiles">Local audio deck · MP3 / WAV / OGG</label>
+          <input class="file-input" id="audioFiles" type="file" accept="audio/mpeg,audio/wav,audio/ogg,.mp3,.wav,.ogg" multiple>
+          <div class="row">
+            <label class="action-button file-label" for="audioFiles">ADD AUDIO FILES</label>
+            <span class="queue-name" id="queueName">No tracks loaded</span>
+          </div>
+          <div class="queue-controls">
+            <button class="action-button" id="previousTrack" type="button" aria-label="Previous track">◀ PREV</button>
+            <button class="action-button" id="playPause" type="button">▶ PLAY</button>
+            <button class="action-button" id="nextTrack" type="button" aria-label="Next track">NEXT ▶</button>
+          </div>
+          <div class="slider-row" style="margin-top:13px">
+            <label class="control-label" for="musicVolume" style="margin:0">MUSIC</label>
+            <input id="musicVolume" type="range" min="0" max="1" step=".01" value=".7" aria-label="Music volume">
+            <span class="slider-value" id="musicVolumeLabel">70%</span>
+          </div>
+        </div>
+        <div class="control-card">
+          <label class="control-label">Station room · shareable listener link</label>
+          <div class="room-row">
+            <input class="field" id="roomId" maxlength="50" value="gagano-kantho-956" aria-label="Room ID">
+            <button class="action-button" id="saveRoom" type="button">SET ROOM</button>
+          </div>
+          <div class="row"><button class="action-button" id="copyLink" type="button">COPY LISTENER LINK</button><span class="help-text" style="margin:0">Listener-only URL, no operator credentials.</span></div>
+          <div class="fine-tune">
+            <div class="fine-tune-head"><span>FREQUENCY FINE-TUNE</span><span class="fine-number"><span id="fineFrequency">95.6</span> MHz</span></div>
+            <input id="frequencySlider" type="range" min="88" max="108" step=".1" value="95.6" aria-label="Broadcast frequency">
+          </div>
+        </div>
+        <div class="control-card">
+          <label class="control-label">Operator link status</label>
+          <div class="row"><span class="badge" id="studioBadge"><i class="dot"></i><span>STUDIO IDLE</span></span></div>
+          <p class="help-text" id="studioHelp">Go on air to mix your microphone, station chime and local audio deck into one WebRTC audio stream. Keep this tab open while broadcasting.</p>
+        </div>
+      </div>
+    </section>
+    <footer><span>GAGANO KANTHO BETAR TARANGO · 95.6 MHz</span><span>LISTENER MODE · OPERATOR BY UTSAV KHAN</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="passwordForm">
+      <div class="eyebrow">Restricted access</div>
+      <h2 id="modalTitle" style="margin-top:9px;font-size:19px">Operator Studio</h2>
+      <p>Enter the studio passphrase to unlock the broadcast controls for this browser session.</p>
+      <input class="field" id="passwordInput" type="password" autocomplete="current-password" placeholder="Studio passphrase" required>
+      <div class="modal-error" id="passwordError" role="alert"></div>
+      <div class="modal-actions">
+        <button class="subtle-button" id="cancelModal" type="button">CANCEL</button>
+        <button class="action-button" type="submit">UNLOCK STUDIO</button>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const PASS_HASH = "ca19c8a4f0ec24f65d0335f79dcd61fb77a5e7d9286c3e0cc6378880356b5b32";
+      const DEFAULT_ROOM = "gagano-kantho-956";
+      const params = new URLSearchParams(location.search);
+      const isListenerUrl = params.get("mode") === "listener";
+      const requestedRoom = params.get("room") || DEFAULT_ROOM;
+      const els = Object.fromEntries([
+        "operatorButton", "operatorPanel", "passwordModal", "passwordForm", "passwordInput", "passwordError", "cancelModal",
+        "airBadge", "airText", "connectionStatus", "frequencyDisplay", "dialTicks", "dialNeedle", "trackName", "equalizer", "playLive",
+        "networkBadge", "listenerVolume", "listenerVolumeLabel", "reconnectButton", "istClock", "gssClock", "fallbackMessage",
+        "listenerAudio", "airToggle", "micToggle", "micGain", "micGainLabel", "vuMeter", "chimeButton", "audioFiles",
+        "queueName", "previousTrack", "playPause", "nextTrack", "musicVolume", "musicVolumeLabel", "roomId", "saveRoom",
+        "copyLink", "frequencySlider", "fineFrequency", "studioBadge", "studioHelp", "toast"
+      ].map(id => [id, document.getElementById(id)]));
+      const state = {
+        room: requestedRoom, peer: null, stream: null, context: null, mixDestination: null, mediaSource: null,
+        micStream: null, micSource: null, micGain: null, musicGain: null, musicFilter: null,
+        analyser: null, audioElement: null, audioSource: null, queue: [], trackIndex: -1, isAir: false,
+        micEnabled: false, currentCall: null, calls: new Set(), retryTimer: null, retryDelay: 2500,
+        retryCount: 0, broadcast: null, reconnecting: false, objectUrl: null,
+        listenerContext: null, listenerSilentStream: null
+      };
+
+      const setBadge = (node, label, style = "") => {
+        node.className = `badge ${style}`.trim();
+        node.lastElementChild.textContent = label;
+      };
+      const isOperatorMode = () => !isListenerUrl && Boolean(sessionStorage.getItem("gkb-operator-unlocked"));
+      const toast = message => {
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => els.toast.classList.remove("show"), 2800);
+      };
+      const status = (message, style = "") => {
+        els.connectionStatus.textContent = message;
+        els.connectionStatus.style.color = style === "error" ? "var(--red)" : "";
+      };
+      const showFallback = message => {
+        els.fallbackMessage.textContent = message;
+        els.fallbackMessage.classList.add("show");
+      };
+      const hideFallback = () => els.fallbackMessage.classList.remove("show");
+      const cleanRoom = input => input.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "-").replace(/-+/g, "-").replace(/^[-_]+|[-_]+$/g, "").slice(0, 50);
+
+      function updateClock() {
+        const now = new Date();
+        const ist = new Date(now.getTime() + 330 * 60000);
+        const gss = new Date(ist.getTime() + 24 * 60000);
+        const format = date => `${String(date.getUTCHours()).padStart(2,"0")}:${String(date.getUTCMinutes()).padStart(2,"0")}:${String(date.getUTCSeconds()).padStart(2,"0")}`;
+        els.istClock.textContent = format(ist);
+        els.gssClock.textContent = format(gss);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+      for (let i = 0; i < 21; i++) {
+        const tick = document.createElement("div");
+        tick.className = "tick";
+        if (i % 5 === 0) {
+          const label = document.createElement("span");
+          label.textContent = String(88 + i);
+          tick.append(label);
+        }
+        els.dialTicks.append(tick);
+      }
+      for (let i = 0; i < 12; i++) els.vuMeter.append(document.createElement("span"));
+
+      function setFrequency(value) {
+        const frequency = Math.max(88, Math.min(108, Number(value)));
+        const display = frequency.toFixed(1);
+        els.frequencyDisplay.textContent = display;
+        els.fineFrequency.textContent = display;
+        els.frequencySlider.value = display;
+        els.dialNeedle.style.left = `${((frequency - 88) / 20) * 100}%`;
+        if (state.broadcast) sendMetadata();
+      }
+      function updateAir(isOn, operator = false) {
+        state.isAir = isOn;
+        els.airBadge.className = `badge${isOn ? " live" : ""}`;
+        els.airText.textContent = isOn ? "ON AIR" : "OFF AIR";
+        els.airToggle.classList.toggle("on", isOn);
+        els.airToggle.querySelector("span").textContent = isOn ? "GO OFF AIR" : "GO ON AIR";
+        els.equalizer.classList.toggle("is-playing", isOn);
+        setBadge(els.networkBadge, isOn ? "ON AIR" : "STANDBY", isOn ? "live" : "");
+        if (operator) sendMetadata();
+      }
+      function setTrackName(name) {
+        els.trackName.textContent = name || "Waiting for the next transmission";
+        if (state.broadcast) sendMetadata();
+      }
+      function getLink(room = state.room) {
+        const url = new URL(location.href);
+        url.search = "";
+        url.searchParams.set("mode", "listener");
+        url.searchParams.set("room", room);
+        return url.toString();
+      }
+
+      function startChannel() {
+        if (!("BroadcastChannel" in window)) return;
+        state.broadcast = new BroadcastChannel(`gagano-kantho:${state.room}`);
+        state.broadcast.onmessage = ({ data }) => {
+          if (data?.type === "metadata" && !isOperatorMode()) applyMetadata(data);
+          if (data?.type === "listener-presence" && state.peer && state.isAir) sendMetadata();
+        };
+      }
+      function sendMetadata() {
+        const payload = { type: "metadata", room: state.room, isAir: state.isAir, frequency: Number(els.frequencySlider.value), track: els.trackName.textContent, timestamp: Date.now() };
+        try { state.broadcast?.postMessage(payload); } catch (error) { console.warn("BroadcastChannel metadata sync failed", error); }
+      }
+      function applyMetadata(data) {
+        updateAir(Boolean(data.isAir));
+        if (Number.isFinite(data.frequency)) setFrequency(data.frequency);
+        setTrackName(data.track);
+        if (data.isAir && !state.currentCall) scheduleReconnect(0);
+        if (!data.isAir) {
+          state.currentCall?.close();
+          state.currentCall = null;
+          els.listenerAudio.srcObject = null;
+          status("Station is off air");
+        }
+      }
+      startChannel();
+
+      function createPeer(room) {
+        if (!window.Peer) {
+          status("PeerJS could not load", "error");
+          showFallback("The WebRTC client library could not be loaded. Check your connection and reload this page. BroadcastChannel metadata is available only in same-browser tabs.");
+          return;
+        }
+        if (state.peer) { state.peer.destroy(); state.peer = null; }
+        state.room = room;
+        state.peer = new Peer(isOperatorMode() ? room : undefined, {
+          config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] },
+          debug: 1
+        });
+        state.peer.on("open", id => {
+          status(isOperatorMode() ? `Studio ready · ${id}` : "Station link ready");
+          if (isOperatorMode()) setBadge(els.studioBadge, "STUDIO READY", "live");
+          if (!isOperatorMode()) {
+            state.broadcast?.postMessage({ type: "listener-presence" });
+            scheduleReconnect(0);
+          }
+        });
+        state.peer.on("call", call => {
+          if (isOperatorMode()) {
+            if (state.isAir && state.stream) {
+              call.answer(state.stream);
+              connectCall(call);
+            } else {
+              call.close();
+            }
+            return;
+          }
+          call.answer();
+          state.currentCall?.close();
+          state.currentCall = call;
+          call.on("stream", stream => {
+            els.listenerAudio.srcObject = stream;
+            els.listenerAudio.play().then(() => {
+              state.retryCount = 0;
+              state.retryDelay = 2500;
+              hideFallback();
+              setBadge(els.networkBadge, "WEBRTC LIVE", "live");
+              status("Connected · live audio");
+              els.equalizer.classList.add("is-playing");
+            }).catch(() => showFallback("The live stream connected, but playback needs a tap. Press play in your browser's media controls or adjust the volume."));
+          });
+          call.on("close", () => {
+            if (state.currentCall === call) {
+              state.currentCall = null;
+              els.listenerAudio.srcObject = null;
+              scheduleReconnect();
+            }
+          });
+          call.on("error", error => {
+            console.warn("Listener audio connection failed", error);
+            showFallback("WebRTC audio could not connect. Your network may block peer-to-peer media; trying again automatically.");
+          });
+        });
+        state.peer.on("error", error => {
+          console.warn("PeerJS connection issue", error.type, error);
+          if (isOperatorMode() && error.type === "unavailable-id") {
+            const newRoom = `${room.slice(0, 40)}-${Math.random().toString(36).slice(2, 6)}`;
+            els.roomId.value = newRoom;
+            state.room = newRoom;
+            showFallback(`Room ID collision detected. Studio is recovering with new room "${newRoom}". Copy a fresh listener link.`);
+            createPeer(newRoom);
+            if (state.broadcast) { state.broadcast.close(); state.broadcast = null; startChannel(); }
+            return;
+          }
+          if (error.type === "peer-unavailable" || error.type === "network" || error.type === "socket-error" || error.type === "server-error") {
+            if (!isOperatorMode()) {
+              state.currentCall?.close();
+              state.currentCall = null;
+            }
+            if (state.peer.disconnected && (error.type === "network" || error.type === "socket-error")) state.peer.reconnect();
+            showFallback("Direct WebRTC connection is unavailable or blocked by your network. Retrying automatically; same-browser tabs can still sync station metadata.");
+            setBadge(els.networkBadge, "RETRYING", "error");
+            scheduleReconnect();
+          }
+          if (error.type === "unavailable-id") {
+            status("Room is unavailable", "error");
+            showFallback("The selected station room could not be reached. Check the room ID or try reconnecting.");
+          }
+        });
+        if (isOperatorMode()) {
+          state.peer.on("connection", connection => connection.on("data", data => { if (data?.type === "listener-presence") sendMetadata(); }));
+        }
+      }
+      let reconnectTimeout;
+      function scheduleReconnect(delay) {
+        if (isOperatorMode() || state.currentCall) return;
+        clearTimeout(reconnectTimeout);
+        const wait = Number.isFinite(delay) ? delay : Math.min(state.retryDelay, 30000);
+        reconnectTimeout = setTimeout(connectToStation, wait);
+        state.retryDelay = Math.min(state.retryDelay * 1.7, 30000);
+        state.retryCount++;
+        if (state.retryCount > 1) status(`Reconnecting · attempt ${state.retryCount}`);
+      }
+      function connectToStation() {
+        if (!state.peer || state.peer.destroyed || state.currentCall || isOperatorMode()) return;
+        if (!state.peer.open) { scheduleReconnect(); return; }
+        let sendStream;
+        try {
+          if (!state.listenerContext) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) throw new Error("Web Audio is unavailable");
+            state.listenerContext = new AudioContext();
+            const oscillator = state.listenerContext.createOscillator();
+            const silentGain = state.listenerContext.createGain();
+            const destination = state.listenerContext.createMediaStreamDestination();
+            silentGain.gain.value = 0;
+            oscillator.connect(silentGain).connect(destination);
+            oscillator.start();
+            state.listenerSilentStream = destination.stream;
+          }
+          sendStream = state.listenerSilentStream;
+        } catch (error) {
+          console.warn("Could not prepare audio-only listener call", error);
+          showFallback("This browser could not prepare an audio connection. Try a recent browser with Web Audio support.");
+          return;
+        }
+        const call = state.peer.call(state.room, sendStream);
+        if (!call) {
+          showFallback("Could not reach the studio peer. The station will retry automatically.");
+          scheduleReconnect();
+          return;
+        }
+        state.currentCall = call;
+        call.on("stream", stream => {
+          els.listenerAudio.srcObject = stream;
+          els.listenerAudio.play().then(() => {
+            state.retryCount = 0; state.retryDelay = 2500; hideFallback();
+            setBadge(els.networkBadge, "WEBRTC LIVE", "live");
+            status("Connected · live audio");
+            els.equalizer.classList.add("is-playing");
+          }).catch(() => showFallback("Audio is connected. Tap anywhere on the page once to enable playback."));
+        });
+        call.on("close", () => {
+          if (state.currentCall === call) { state.currentCall = null; els.listenerAudio.srcObject = null; scheduleReconnect(); }
+        });
+        call.on("error", error => {
+          console.warn("Peer call failed", error);
+          if (state.currentCall === call) state.currentCall = null;
+          showFallback("Direct WebRTC audio failed. This network may block peer-to-peer media; attempting to reconnect.");
+          setBadge(els.networkBadge, "RETRYING", "error");
+          scheduleReconnect();
+        });
+      }
+      function reconnect() {
+        if (isOperatorMode()) {
+          if (state.peer) state.peer.reconnect();
+          else createPeer(cleanRoom(els.roomId.value) || DEFAULT_ROOM);
+          return;
+        }
+        state.currentCall?.close();
+        state.currentCall = null;
+        if (state.peer) { state.peer.destroy(); state.peer = null; }
+        state.retryDelay = 2500;
+        state.retryCount = 0;
+        createPeer(cleanRoom(requestedRoom) || DEFAULT_ROOM);
+        status("Reconnecting to station…");
+      }
+
+      function ensureAudioGraph() {
+        if (state.context) {
+          if (state.context.state === "suspended") return state.context.resume();
+          return Promise.resolve();
+        }
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return Promise.reject(new Error("Web Audio is not supported in this browser."));
+        state.context = new AudioContext();
+        state.mixDestination = state.context.createMediaStreamDestination();
+        state.musicGain = state.context.createGain();
+        state.musicFilter = state.context.createBiquadFilter();
+        state.musicFilter.type = "lowpass";
+        state.musicFilter.frequency.value = 20000;
+        state.musicGain.gain.value = Number(els.musicVolume.value);
+        state.musicFilter.connect(state.musicGain).connect(state.mixDestination);
+        state.analyser = state.context.createAnalyser();
+        state.analyser.fftSize = 256;
+        state.musicGain.connect(state.analyser);
+        state.micGain = state.context.createGain();
+        state.micGain.gain.value = 0;
+        state.micGain.connect(state.mixDestination);
+        state.stream = state.mixDestination.stream;
+        return state.context.resume();
+      }
+      async function enableMic() {
+        await ensureAudioGraph();
+        if (!navigator.mediaDevices?.getUserMedia) throw new Error("Microphone capture is unavailable. Use HTTPS and a supported browser.");
+        state.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+        state.micSource = state.context.createMediaStreamSource(state.micStream);
+        state.micSource.connect(state.micGain);
+        state.micEnabled = true;
+        els.micToggle.classList.add("active");
+        els.micToggle.textContent = "MIC LIVE";
+        state.micGain.gain.setTargetAtTime(Number(els.micGain.value), state.context.currentTime, .04);
+        return startVuMeter();
+      }
+      function disableMic() {
+        state.micEnabled = false;
+        if (state.micGain && state.context) state.micGain.gain.setTargetAtTime(0, state.context.currentTime, .04);
+        state.micStream?.getTracks().forEach(track => track.stop());
+        state.micStream = null;
+        state.micSource?.disconnect();
+        state.micSource = null;
+        els.micToggle.classList.remove("active");
+        els.micToggle.textContent = "ENABLE MIC";
+        stopVuMeter();
+      }
+      let vuFrame = 0;
+      function startVuMeter() {
+        const bars = [...els.vuMeter.children];
+        const data = new Uint8Array(state.analyser.frequencyBinCount);
+        const draw = () => {
+          state.analyser.getByteFrequencyData(data);
+          const volume = data.reduce((sum, value) => sum + value, 0) / data.length / 255;
+          const count = Math.min(bars.length, Math.round(volume * bars.length * 2.5));
+          bars.forEach((bar, i) => bar.classList.toggle("lit", i < count));
+          if (state.micEnabled) vuFrame = requestAnimationFrame(draw);
+        };
+        cancelAnimationFrame(vuFrame);
+        draw();
+      }
+      function stopVuMeter() {
+        cancelAnimationFrame(vuFrame);
+        [...els.vuMeter.children].forEach(bar => bar.classList.remove("lit"));
+      }
+      function setMicGain() {
+        const value = Number(els.micGain.value);
+        els.micGainLabel.textContent = `${Math.round(value * 100)}%`;
+        if (state.micGain && state.context) state.micGain.gain.setTargetAtTime(state.micEnabled ? value : 0, state.context.currentTime, .04);
+        updateDucking();
+      }
+      function updateDucking() {
+        if (!state.context || !state.musicGain) return;
+        const volume = Number(els.musicVolume.value) * (state.micEnabled ? .28 : 1);
+        state.musicGain.gain.setTargetAtTime(volume, state.context.currentTime, .16);
+      }
+      async function playChime() {
+        await ensureAudioGraph();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((frequency, index) => {
+          const oscillator = state.context.createOscillator();
+          const gain = state.context.createGain();
+          const start = state.context.currentTime + index * .19;
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(.0001, start);
+          gain.gain.exponentialRampToValueAtTime(.12, start + .035);
+          gain.gain.exponentialRampToValueAtTime(.0001, start + 1.05);
+          oscillator.connect(gain).connect(state.mixDestination);
+          oscillator.start(start);
+          oscillator.stop(start + 1.08);
+        });
+      }
+      function loadTrack(index, autoplay = true) {
+        if (!state.queue.length) return;
+        state.trackIndex = (index + state.queue.length) % state.queue.length;
+        const file = state.queue[state.trackIndex];
+        if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+        state.objectUrl = URL.createObjectURL(file);
+        if (!state.audioElement) {
+          state.audioElement = new Audio();
+          state.audioElement.preload = "auto";
+          state.audioElement.addEventListener("ended", () => loadTrack(state.trackIndex + 1));
+          state.audioElement.addEventListener("error", () => toast(`Could not play ${file.name}. Try another audio file.`));
+        }
+        state.audioElement.src = state.objectUrl;
+        if (!state.audioSource) {
+          state.audioSource = state.context.createMediaElementSource(state.audioElement);
+          state.audioSource.connect(state.musicFilter);
+        }
+        els.queueName.textContent = file.name;
+        setTrackName(file.name);
+        if (autoplay) state.audioElement.play().then(() => {
+          els.playPause.textContent = "Ⅱ PAUSE";
+          els.playPause.classList.add("active");
+        }).catch(error => {
+          console.warn("Local audio playback failed", error);
+          toast("Press Play to start this track.");
+        });
+      }
+      async function togglePlayback() {
+        if (!state.queue.length) { toast("Add MP3, WAV or OGG files to the audio deck first."); return; }
+        await ensureAudioGraph();
+        if (state.trackIndex < 0) loadTrack(0, false);
+        if (state.audioElement.paused) {
+          await state.audioElement.play();
+          els.playPause.textContent = "Ⅱ PAUSE";
+          els.playPause.classList.add("active");
+        } else {
+          state.audioElement.pause();
+          els.playPause.textContent = "▶ PLAY";
+          els.playPause.classList.remove("active");
+        }
+      }
+      function connectCall(call) {
+        state.calls.add(call);
+        call.on("close", () => state.calls.delete(call));
+        call.on("error", error => {
+          console.warn("Listener peer connection failed", error);
+          state.calls.delete(call);
+        });
+      }
+      async function startBroadcast() {
+        try {
+          await ensureAudioGraph();
+          if (!state.peer || state.peer.destroyed) createPeer(cleanRoom(els.roomId.value) || DEFAULT_ROOM);
+          const onReady = () => {
+            state.isAir = true;
+            updateAir(true, true);
+            setBadge(els.studioBadge, "ON AIR · READY", "live");
+            els.studioHelp.textContent = "On air. New listeners are being connected. Keep this tab open while transmitting.";
+            toast("You're on air.");
+            state.retryDelay = 2500;
+          };
+          if (state.peer.open) onReady();
+          else state.peer.once("open", onReady);
+        } catch (error) {
+          console.error("Could not start broadcast", error);
+          toast(error.message || "Could not start the audio studio.");
+        }
+      }
+      function stopBroadcast() {
+        state.isAir = false;
+        state.calls.forEach(call => call.close());
+        state.calls.clear();
+        updateAir(false, true);
+        setBadge(els.studioBadge, "STUDIO IDLE");
+        els.studioHelp.textContent = "Broadcast stopped. Your station metadata is still shared with same-browser tabs.";
+        toast("You're off air.");
+      }
+      function unlockStudio() {
+        sessionStorage.setItem("gkb-operator-unlocked", "1");
+        els.passwordModal.classList.remove("show");
+        els.operatorPanel.classList.add("open");
+        els.operatorButton.textContent = "CLOSE STUDIO ↓";
+        els.passwordInput.value = "";
+        state.currentCall?.close();
+        state.currentCall = null;
+        const room = cleanRoom(els.roomId.value) || DEFAULT_ROOM;
+        if (!state.peer || state.peer.destroyed || state.peer.id !== room) createPeer(room);
+        else {
+          status(`Studio ready · ${room}`);
+          setBadge(els.studioBadge, "STUDIO READY", "live");
+        }
+      }
+
+      els.operatorButton.addEventListener("click", () => {
+        if (sessionStorage.getItem("gkb-operator-unlocked")) {
+          els.operatorPanel.classList.toggle("open");
+          els.operatorButton.textContent = els.operatorPanel.classList.contains("open") ? "CLOSE STUDIO ↓" : "OPERATOR STUDIO ↗";
+          return;
+        }
+        els.passwordError.textContent = "";
+        els.passwordModal.classList.add("show");
+        els.passwordInput.focus();
+      });
+      els.cancelModal.addEventListener("click", () => els.passwordModal.classList.remove("show"));
+      els.passwordModal.addEventListener("click", event => {
+        if (event.target === els.passwordModal) els.passwordModal.classList.remove("show");
+      });
+      els.passwordForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        try {
+          const bytes = new TextEncoder().encode(els.passwordInput.value);
+          const digest = await crypto.subtle.digest("SHA-256", bytes);
+          const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+          if (hash !== PASS_HASH) {
+            els.passwordError.textContent = "That passphrase doesn't match. Try again.";
+            els.passwordInput.select();
+            return;
+          }
+          unlockStudio();
+        } catch (error) {
+          console.error("Password verification unavailable", error);
+          els.passwordError.textContent = "Secure password verification is unavailable in this browser. Open the site over HTTPS.";
+        }
+      });
+      els.airToggle.addEventListener("click", () => state.isAir ? stopBroadcast() : startBroadcast());
+      els.micToggle.addEventListener("click", async () => {
+        try {
+          if (state.micEnabled) disableMic();
+          else { await enableMic(); toast("Microphone is live."); }
+        } catch (error) {
+          console.error("Microphone could not be enabled", error);
+          toast(error.message || "Microphone access was denied.");
+        }
+      });
+      els.micGain.addEventListener("input", setMicGain);
+      els.chimeButton.addEventListener("click", () => playChime().catch(error => toast(error.message || "Could not play station chime.")));
+      els.audioFiles.addEventListener("change", async () => {
+        const files = [...els.audioFiles.files].filter(file => /\.(mp3|wav|ogg)$/i.test(file.name));
+        if (!files.length) return;
+        await ensureAudioGraph().catch(error => toast(error.message));
+        state.queue.push(...files);
+        if (state.trackIndex < 0) loadTrack(0, false);
+        els.queueName.textContent = `${state.queue.length} track${state.queue.length === 1 ? "" : "s"} · ${state.queue[state.trackIndex]?.name || ""}`;
+        els.audioFiles.value = "";
+      });
+      els.previousTrack.addEventListener("click", () => state.queue.length && loadTrack(state.trackIndex - 1));
+      els.nextTrack.addEventListener("click", () => state.queue.length && loadTrack(state.trackIndex + 1));
+      els.playPause.addEventListener("click", () => togglePlayback().catch(error => toast(error.message || "Could not play the audio track.")));
+      els.musicVolume.addEventListener("input", () => {
+        els.musicVolumeLabel.textContent = `${Math.round(Number(els.musicVolume.value) * 100)}%`;
+        updateDucking();
+      });
+      els.saveRoom.addEventListener("click", () => {
+        const room = cleanRoom(els.roomId.value);
+        if (room.length < 3) { toast("Room ID must contain at least 3 letters or numbers."); return; }
+        const wasAir = state.isAir;
+        if (wasAir) stopBroadcast();
+        state.calls.forEach(call => call.close());
+        state.calls.clear();
+        if (state.peer) { state.peer.destroy(); state.peer = null; }
+        state.room = room;
+        els.roomId.value = room;
+        if (state.broadcast) { state.broadcast.close(); state.broadcast = null; }
+        startChannel();
+        createPeer(room);
+        if (wasAir) startBroadcast();
+        toast("Room updated. Copy a new listener link.");
+      });
+      els.copyLink.addEventListener("click", async () => {
+        const link = getLink(cleanRoom(els.roomId.value) || state.room);
+        try {
+          await navigator.clipboard.writeText(link);
+          toast("Listener link copied.");
+        } catch (error) {
+          console.warn("Clipboard write failed", error);
+          window.prompt("Copy this listener-only link:", link);
+        }
+      });
+      els.frequencySlider.addEventListener("input", () => setFrequency(els.frequencySlider.value));
+      els.listenerVolume.addEventListener("input", () => {
+        const volume = Number(els.listenerVolume.value);
+        els.listenerAudio.volume = volume;
+        els.listenerVolumeLabel.textContent = `${Math.round(volume * 100)}%`;
+      });
+      els.listenerAudio.volume = Number(els.listenerVolume.value);
+      els.playLive.addEventListener("click", () => {
+        if (!els.listenerAudio.srcObject) {
+          reconnect();
+          toast("Looking for the live station…");
+          return;
+        }
+        els.listenerAudio.play().then(() => {
+          hideFallback();
+          status("Connected · live audio");
+        }).catch(error => {
+          console.warn("Listener playback was blocked", error);
+          showFallback("Your browser is blocking audio playback. Check site sound permissions and press Play Live again.");
+        });
+      });
+      els.reconnectButton.addEventListener("click", reconnect);
+
+      setFrequency(95.6);
+      els.roomId.value = requestedRoom;
+      if (isListenerUrl) {
+        els.operatorButton.style.display = "none";
+        updateAir(false);
+        status("Searching for live station…");
+        if (window.BroadcastChannel) state.broadcast?.postMessage({ type: "listener-presence" });
+        createPeer(cleanRoom(requestedRoom) || DEFAULT_ROOM);
+        setTimeout(() => {
+          if (!state.currentCall && !state.isAir) showFallback("No live audio connection yet. If the station is on air, your network may block direct WebRTC audio. The tuner retries automatically.");
+        }, 10000);
+      } else {
+        updateAir(false);
+        status(sessionStorage.getItem("gkb-operator-unlocked") ? "Studio ready" : "Searching for live station…");
+        showFallback("You're listening in standby. To operate the station, open Operator Studio. Shareable listener links open directly in Listener Tuner mode.");
+        if (sessionStorage.getItem("gkb-operator-unlocked")) {
+          els.operatorPanel.classList.add("open");
+          els.operatorButton.textContent = "CLOSE STUDIO ↓";
+          createPeer(cleanRoom(els.roomId.value) || DEFAULT_ROOM);
+        } else {
+          createPeer(DEFAULT_ROOM);
+        }
+      }
+      window.addEventListener("beforeunload", () => {
+        state.peer?.destroy();
+        state.broadcast?.close();
+        state.listenerContext?.close();
+        state.micStream?.getTracks().forEach(track => track.stop());
+        if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+      });
+    })();
+  </script>
+</body>
+</html>
